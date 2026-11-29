@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GaoGuCatalan.counterexample_satisfies_hypotheses",
+    "GaoGuCatalan.weightedCatalan_four_formula",
+    "GaoGuCatalan.catalanInt_eq_catalan",
+    "GaoGuCatalan.val2Int_catalanInt",
+    "GaoGuCatalan.weightedCatalan_counterexampleFn_four",
+    "GaoGuCatalan.counterexample_four",
+    "GaoGuCatalan.counterexample_main",
+    "GaoGuCatalan.disproof_gao_gu_conjecture",
+    "GaoGuCatalan.infinite_counterexamples"
+  ],
+  "definition_names": [
+    "GaoGuCatalan.IsDyckPath",
+    "GaoGuCatalan.IsDyckPath.instDecidablePred",
+    "GaoGuCatalan.stepHeight",
+    "GaoGuCatalan.dyckWeight",
+    "GaoGuCatalan.weightedCatalan",
+    "GaoGuCatalan.catalanInt",
+    "GaoGuCatalan.forwardDiff",
+    "GaoGuCatalan.binaryDigitSum",
+    "GaoGuCatalan.val2Int",
+    "GaoGuCatalan.GaoGuHypotheses",
+    "GaoGuCatalan.counterexampleFn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

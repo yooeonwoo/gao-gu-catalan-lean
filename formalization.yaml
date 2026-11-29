@@ -1,0 +1,320 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to a Conjecture of Gao and Gu on Weighted Catalan Numbers in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of the paper of Inagaki and Pramatarova
+    (arXiv:2611.26953) disproving Conjecture 2.14 of Gao and Gu on weighted Catalan numbers. For
+    b : Z_{>=0} -> Z, the weighted Catalan number C_n^b is the sum over all Dyck paths P of
+    semilength n of the product of b(h) over the up-steps of P, where h is the height of the
+    up-step. Gao and Gu conjectured that xi_2(C_n^b) = xi_2(C_n) = s_2(n+1) - 1 for all n whenever
+    (i) b(0) is odd, (ii) 2^(k - s_2(k)) divides (Delta^k b)(x) for all k >= 2 and x >= 0, and
+    (iii) b(0) = b(1) mod 4, where xi_2 is the 2-adic valuation, s_2 the binary digit sum and
+    Delta the forward difference. The formalization proves Lemma 7 (for every integer t the
+    function b_t(x) = (4t+1) x^3 - x^2 + 1 satisfies (i), (ii) and (iii)), Equation (1) of the
+    paper for an arbitrary weight function b (C_4^b as an explicit polynomial in b(0), b(1), b(2),
+    b(3)), and Theorem 6 through its first proof: C_4^{b_t} = 4 (4752 t^3 + 2844 t^2 + 561 t + 37)
+    is nonzero and divisible by 4, so xi_2(C_4^{b_t}) >= 2, while C_4 = 14 and xi_2(C_4) = 1. It
+    derives the formal negation of the conjecture and the infinitude of the set of
+    counterexamples. It also proves that the numbers C_n defined through Dyck paths are Mathlib's
+    Catalan numbers, by a bijection with Mathlib's Dyck words, and the classical formula
+    xi_2(C_n) = s_2(n+1) - 1. Equation (1) is obtained from a transfer recursion for weighted
+    Catalan numbers that is proved for every n.
+  authors:
+    - "Eonwoo Yoo (yooeonwoo)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Eonwoo Yoo (yooeonwoo)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A15", "05A19", "11B65"]
+
+sources:
+  - title: "Counterexamples to a conjecture of Gao and Gu on weighted Catalan numbers"
+    authors:
+      - "Ryota Inagaki"
+      - "Dimana Pramatarova"
+    id: "arxiv:2611.26953"
+    type: "paper"
+    location: "Theorem 6, Lemma 7 and Equation (1); https://arxiv.org/abs/2611.26953"
+    relationship: "formalizes"
+    note: >-
+      arXiv:2611.26953 [math.CO], version 1 of 20 November 2026. The formalization proves Lemma 7,
+      Equation (1) and Theorem 6, following the first proof of Theorem 6 (the computation of
+      C_4^{b_t}). The second proof of Theorem 6, which invokes the theorem of An (Konvalinka's
+      conjecture), and the theorems of Postnikov–Sagan, Konvalinka–An and Gao–Gu quoted in the
+      introduction are not formalized. See fidelity.divergences.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Arithmetic of weighted Catalan numbers"
+    authors:
+      - "Yibo Gao"
+      - "Andrew Gu"
+    id: "doi:10.1016/j.jnt.2021.03.007"
+    type: "paper"
+    location: "Conjecture 2.14; https://doi.org/10.1016/j.jnt.2021.03.007"
+    relationship: "background"
+    note: >-
+      J. Number Theory 226 (2021), 213-242 (arXiv:1908.03914). Source of the conjecture that is
+      disproved: if b(0) is odd, 2^(k - s_2(k)) divides (Delta^k b)(x) for all k >= 2 and
+      x >= 0, and b(0) = b(1) mod 4, then xi_2(C_n^b) = xi_2(C_n) = s_2(n+1) - 1. The definition
+      of the weighted Catalan numbers used here agrees with the one of this paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Lemma 7, Equation (1) and Theorem 6 of Inagaki–Pramatarova (arXiv:2611.26953) in full,
+    without sorry, native_decide, or custom axioms: for every integer t the function
+    b_t(x) = (4t+1) x^3 - x^2 + 1 satisfies the hypotheses of Conjecture 2.14 of Gao and Gu, and
+    xi_2(C_4^{b_t}) >= 2 > 1 = xi_2(C_4). Equation (1) is proved for an arbitrary weight function
+    b. Also proved: C_4^{b_t} = 4 (4752 t^3 + 2844 t^2 + 561 t + 37) is nonzero for every integer
+    t; the formal negation of the conjecture; the infinitude of the set of counterexamples; the
+    identification of the numbers C_n defined through Dyck paths with Mathlib's Catalan numbers
+    for every n; the formula xi_2(C_n) = s_2(n+1) - 1 for every n; and a transfer recursion that
+    computes C_n^b for every n and b. Not formalized: the second proof of Theorem 6, which relies
+    on the theorem of An (Konvalinka's conjecture), and the theorems of Postnikov–Sagan,
+    Konvalinka–An and Gao–Gu that the paper quotes as background.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "GaoGuCatalan.counterexample_satisfies_hypotheses"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.weightedCatalan_four_formula"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.catalanInt_eq_catalan"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.val2Int_catalanInt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.weightedCatalan_counterexampleFn_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.counterexample_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.counterexample_main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.disproof_gao_gu_conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GaoGuCatalan.infinite_counterexamples"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Claude Fable 5.2, working as a
+        coding agent with a local Lean 4.35.0-rc2 / Mathlib toolchain, read the paper's LaTeX
+        source and wrote the definitions, the complete 833-line proof development (the transfer
+        recursion for weighted Catalan numbers, the bijection with Mathlib's Dyck words, the
+        forward differences and the 2-adic computations for b_t, and the valuation of the Catalan
+        numbers) and the packaging; statement specification, coordination, and audit by
+        Eonwoo Yoo.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac"
+      prompting_notes: >-
+        The maintainer's coordination workflow supplied the paper's LaTeX source, the list of
+        definitions and target Lean statements for Lemma 7, Equation (1), Theorem 6 and the
+        negation of the conjecture, and the packaging requirements, and enforced the zero-sorry
+        and standard-axiom constraints. The agent chose the proof strategy, added the nonvanishing
+        of C_4^{b_t}, the identification with Mathlib's Catalan numbers and the valuation formula
+        for the Catalan numbers, and checked the definitions by evaluation and against Figure 1
+        of the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by the Lean 4
+    kernel (lake build), leanchecker, a standard-axiom audit, and lake comparator. The
+    repository's CI workflow runs the Palomar Comparator preflight.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A Dyck path of semilength n is represented by its sequence of steps
+    p : Fin (2 * n) -> Bool (true is the up-step (1, 1), false the down-step (1, -1)) instead of
+    its sequence of lattice points; that the points have nonnegative height and the path ends at
+    (2n, 0) is expressed as: every prefix has at least as many up-steps as down-steps, and there
+    are n up-steps and n down-steps. The library proves that these paths correspond bijectively
+    to Mathlib's Dyck words of semilength n (dyckPathEquivDyckWord). (2) The height of a step is
+    computed with the truncated subtraction of the natural numbers, which is the true height on
+    every Dyck path. (3) C_n is defined as the weighted Catalan number for the constant weight 1,
+    the number of Dyck paths, and is proved equal to Mathlib's catalan n, hence to
+    binom(2n, n) / (n + 1) (catalanInt_eq_catalan). (4) xi_2 is Mathlib's padicValInt 2, whose
+    value at 0 is 0, whereas the paper defines xi_2 only for nonzero integers. Theorem 6 is
+    therefore stated with the additional conclusion C_n^{b_t} != 0, which the paper does not
+    state; it is proved from C_4^{b_t} = 4 (4752 t^3 + 2844 t^2 + 561 t + 37), whose cubic factor
+    is congruent to 1 modulo 3. (5) Conjecture 2.14 concludes
+    xi_2(C_n^b) = xi_2(C_n) = s_2(n+1) - 1. The second equality does not involve b and is proved
+    here for all n (val2Int_catalanInt), so the conjecture is equivalent to
+    xi_2(C_n^b) = xi_2(C_n) for all n, which is the statement negated in
+    disproof_gao_gu_conjecture. The refutation does not depend on the value of padicValInt 2 at
+    0, because the witnesses satisfy C_4^{b_t} != 0 and C_4 = 14. (6)
+    Equation (1) is stated for an arbitrary weight function b, not only for b_t. (7) "Infinitely
+    many counterexamples" is the statement that the set of weight functions b satisfying (i),
+    (ii), (iii) with C_n^b != 0 and xi_2(C_n^b) != xi_2(C_n) for some n is infinite; it follows
+    from the injectivity of t -> b_t. (8) Condition (iii) is stated as 4 | b(1) - b(0).
+    Proof. The paper obtains Equation (1) directly from the definition, that is, from the list of
+    the fourteen Dyck paths of semilength 4. The Lean proof instead establishes, for every n, the
+    transfer recursion S(0,h) = [h = 0], S(m+1,0) = S(m,1),
+    S(m+1,h+1) = b(h) S(m,h) + S(m,h+2) for the total weight of the ballot sequences of m steps
+    ending at height h, with C_n^b = S(2n, 0), and unfolds it for n = 4. Lemma 7 follows the
+    paper's computation of the forward differences of b_t. The congruence C_4^{b_t} = 0 mod 4 is
+    read off from the closed form instead of from the residues of b_t(0), ..., b_t(3) modulo 4.
+    Only the first of the paper's two proofs of Theorem 6 is formalized.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, a standard-axiom audit, and lake comparator. The definitions were
+    cross-checked by evaluation (Catalan numbers, the double factorials for b(h) = h + 1, and
+    Equation (1) on sample weight functions), against Figure 1 of the paper, and against the
+    statement of the conjecture in the paper of Gao and Gu. No independent human domain-expert
+    mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "GaoGuCatalan"
+  definitions:
+    - source: "Dyck path of semilength n"
+      lean: "GaoGuCatalan.IsDyckPath"
+      module: "Challenge"
+    - source: "decidability of being a Dyck path (makes the sum defining C_n^b a finite sum)"
+      lean: "GaoGuCatalan.IsDyckPath.instDecidablePred"
+      module: "Challenge"
+    - source: "height y_{i-1} of the step s_i"
+      lean: "GaoGuCatalan.stepHeight"
+      module: "Challenge"
+    - source: "weight wt_b(P) of a Dyck path"
+      lean: "GaoGuCatalan.dyckWeight"
+      module: "Challenge"
+    - source: "weighted Catalan number C_n^b (Definition 1)"
+      lean: "GaoGuCatalan.weightedCatalan"
+      module: "Challenge"
+    - source: "Catalan number C_n"
+      lean: "GaoGuCatalan.catalanInt"
+      module: "Challenge"
+    - source: "iterated forward difference Delta^k f"
+      lean: "GaoGuCatalan.forwardDiff"
+      module: "Challenge"
+    - source: "binary digit sum s_2(n)"
+      lean: "GaoGuCatalan.binaryDigitSum"
+      module: "Challenge"
+    - source: "2-adic valuation xi_2"
+      lean: "GaoGuCatalan.val2Int"
+      module: "Challenge"
+    - source: "conditions (i), (ii), (iii) of Conjecture 2.14 of Gao and Gu (Conjecture 5 of the paper)"
+      lean: "GaoGuCatalan.GaoGuHypotheses"
+      module: "Challenge"
+    - source: "the weight function b_t(x) = (4t+1) x^3 - x^2 + 1"
+      lean: "GaoGuCatalan.counterexampleFn"
+      module: "Challenge"
+  statements:
+    - source: "Inagaki–Pramatarova (arXiv:2611.26953), Lemma 7"
+      lean: "GaoGuCatalan.counterexample_satisfies_hypotheses"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every integer t, GaoGuHypotheses (counterexampleFn t). Proved unconditionally using
+        only [propext, Quot.sound, Classical.choice].
+    - source: "Inagaki–Pramatarova (arXiv:2611.26953), Equation (1)"
+      lean: "GaoGuCatalan.weightedCatalan_four_formula"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every b : Nat -> Int, weightedCatalan b 4 equals the polynomial of Equation (1) in
+        b 0, b 1, b 2, b 3. The paper states it for b_t; the Lean statement holds for arbitrary b.
+        Proved unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "Catalan numbers count Dyck paths (introduction of the paper)"
+      lean: "GaoGuCatalan.catalanInt_eq_catalan"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every n, catalanInt n = catalan n (Mathlib's Catalan number), by a bijection between
+        the Dyck paths of semilength n and Mathlib's Dyck words of semilength n. Proved
+        unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "xi_2(C_n) = s_2(n+1) - 1 (classical formula, part of the conclusion of the conjecture)"
+      lean: "GaoGuCatalan.val2Int_catalanInt"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every n, val2Int (catalanInt n) = binaryDigitSum (n + 1) - 1, from Legendre's formula.
+        Proved unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "closed form of C_4^{b_t} (not stated in the paper; Equation (1) evaluated at b_t)"
+      lean: "GaoGuCatalan.weightedCatalan_counterexampleFn_four"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every integer t, weightedCatalan (counterexampleFn t) 4 =
+        4 * (4752 * t ^ 3 + 2844 * t ^ 2 + 561 * t + 37). Proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+    - source: "Inagaki–Pramatarova (arXiv:2611.26953), first proof of Theorem 6 (the case n = 4)"
+      lean: "GaoGuCatalan.counterexample_four"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every integer t: weightedCatalan (counterexampleFn t) 4 is nonzero and divisible by 4,
+        its 2-adic valuation is at least 2, catalanInt 4 = 14 and val2Int (catalanInt 4) = 1, so
+        the two valuations differ. The nonvanishing is not stated in the paper. Proved
+        unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "Inagaki–Pramatarova (arXiv:2611.26953), Theorem 6"
+      lean: "GaoGuCatalan.counterexample_main"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every integer t, GaoGuHypotheses (counterexampleFn t), and there is n with
+        weightedCatalan (counterexampleFn t) n nonzero and of 2-adic valuation different from that
+        of catalanInt n. Proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+    - source: "Conjecture 2.14 of Gao and Gu is false (abstract and Section 1.2 of the paper)"
+      lean: "GaoGuCatalan.disproof_gao_gu_conjecture"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The negation of: for all b with GaoGuHypotheses b and all n,
+        val2Int (weightedCatalan b n) = val2Int (catalanInt n). Proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+    - source: "infinitely many counterexamples (abstract of the paper)"
+      lean: "GaoGuCatalan.infinite_counterexamples"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The set of b with GaoGuHypotheses b for which some weightedCatalan b n is nonzero and has
+        2-adic valuation different from that of catalanInt n is infinite. Proved unconditionally
+        using only [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the PalomarTemplate starter repository.
